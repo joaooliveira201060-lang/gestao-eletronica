@@ -73,6 +73,8 @@ begin
   return new;
 end $$;
 
+revoke all on function public.reg_carimbo(), public.reg_regras(), public.reg_liberar() from public, anon, authenticated;
+
 drop trigger if exists carimbo on public.reg_registros;
 create trigger carimbo before insert or update on public.reg_registros for each row execute function public.reg_carimbo();
 drop trigger if exists regras on public.reg_registros;
